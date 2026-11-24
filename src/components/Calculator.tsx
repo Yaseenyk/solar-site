@@ -66,7 +66,8 @@ export default function Calculator({ t }: { t: Ui["calc"] }) {
         </div>
       </dl>
       <p className="mt-4 text-sm text-zinc-400">
-        {fill(t.perKw, { amount: rupees(r.perKw) })} {t.footnote}
+        {/* The changing figure sits in its own element, so it still updates when the page is machine-translated. */}
+        <span>{fill(t.perKw, { amount: rupees(r.perKw) })}</span> {t.footnote}
       </p>
     </div>
   );
