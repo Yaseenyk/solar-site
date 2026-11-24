@@ -143,6 +143,10 @@ export default function PageView({ lang, pageKey }: { lang: string; pageKey: Pag
           </p>
         )}
         <h1 className="mt-3 text-2xl font-bold leading-tight text-zinc-50 [overflow-wrap:anywhere] sm:text-3xl md:text-4xl">{p.title}</h1>
+        {/* Machine-translation notice (non-English JSON only). lang="en" keeps its link pointing at the English page. */}
+        {p.mtNote && lang !== "en" && (
+          <p role="note" className="mt-3 border-s-2 border-cyan/60 ps-3 text-sm leading-relaxed text-zinc-400"><Rich text={p.mtNote} lang="en" /></p>
+        )}
         <div className="mt-5 rounded-xl border border-cyan/30 bg-cyan/5 p-4 leading-relaxed text-zinc-200 sm:p-5">
           <Rich text={p.answer} lang={lang} />
         </div>

@@ -19,6 +19,8 @@ export interface PageContent {
   description: string;
   crumb: string;
   answer: string;
+  /** Optional, non-English only: notice that parts of this page were machine-translated, linking to the English page (rendered under the h1). */
+  mtNote?: string;
   faqs: { q: string; a: string }[];
   blocks: Block[];
   sourceKeys: string[];

@@ -13,6 +13,9 @@ const files = readdirSync(DIR).filter((f) => f.endsWith(".json") && f !== "en.js
 
 // keys whose string value must be identical to English (structure, not prose)
 const EXACT = new Set(["t", "slot", "ctx"]);
+// Optional keys a translation may carry that en.json must not: path -> key. Only the machine-translation notice on the
+// privacy page (owner's decision, 24 Nov 2026); it must link to the English privacy page.
+const OPTIONAL = { "pages.privacy": { key: "mtNote", link: "/privacy/" } };
 const tokens = (s) => [...s.matchAll(/\{\{[^}]+\}\}|\{[a-zA-Z]+\}/g)].map((m) => m[0]).sort().join("|");
 const links = (s) => [...s.matchAll(/\]\(([^)]+)\)/g)].map((m) => m[1]).join("|");
 const bolds = (s) => (s.match(/\*\*/g) || []).length;
@@ -39,7 +42,14 @@ function walk(f, a, b, path, key) {
   }
   if (a && typeof a === "object") {
     if (!b || typeof b !== "object") return err(f, path, "expected object");
-    const ka = Object.keys(a).sort().join(","), kb = Object.keys(b).sort().join(",");
+    const opt = OPTIONAL[path];
+    if (opt && opt.key in a) err(f, path, `${opt.key} is for translations only, remove it from en.json`);
+    if (opt && opt.key in b) {
+      const v = b[opt.key];
+      if (typeof v !== "string" || !v.trim()) err(f, `${path}.${opt.key}`, "empty");
+      else if (links(v) !== opt.link) err(f, `${path}.${opt.key}`, `must link to ${opt.link}, got [${links(v)}]`);
+    }
+    const ka = Object.keys(a).sort().join(","), kb = Object.keys(b).filter((k) => !(opt && k === opt.key)).sort().join(",");
     if (ka !== kb) return err(f, path, `keys differ: [${ka}] vs [${kb}]`);
     for (const k of Object.keys(a)) walk(f, a[k], b[k], path ? `${path}.${k}` : k, k);
   }

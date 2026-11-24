@@ -30,6 +30,8 @@ Changes in `facts.ts`:
 
 How the English-only text works: `src/content/en-extra.ts` holds the new blocks and FAQs; `PageView` merges them only when `lang === "en"`. They are outside `src/content/i18n/*.json`, so `verify-i18n` (12 translations match en.json) is unaffected, and the other languages render exactly as before. To translate later, move a section into `en.json` and all twelve language files together.
 
+> **Dated exception, 24 Nov 2026 (owner's decision, this change only):** the form and analytics paragraphs of the privacy page (form database and 24-month retention, the new Pulse technical fields, Google signals) were machine-translated into the 12 other languages, because a privacy notice that lags behind what the site does is worse than a marked machine translation. Each translated privacy page shows a visible notice under the title (optional `mtNote` key in `pages.privacy`, allowed only in non-English files by `verify-i18n`) saying parts were translated automatically on 24 November 2026 and that the English privacy page applies, with a link to it. The rule above is unchanged for every other page and every future change: new text is never machine-translated without the owner's explicit decision. Native readers should still review these paragraphs; remove `mtNote` from a language once they have.
+
 ## 3. Checks on the built `out/`
 
 - `npm run build` (next build, llms-full, verify-facts, verify-i18n) and `npm run lint` pass.
@@ -103,7 +105,8 @@ Method: / and /hi/ loaded in headless Chromium with every third-party request an
   advertising paragraph said "This site may show ads"; it now says no ads run today and ads may come later (kept, not
   removed). The 12 translated privacy pages already name the same three services (GA, Clarity, the counter) and nothing
   that is not used; they do not yet carry the extra Pulse detail. Translating that is left for a reviewed translation
-  pass rather than unreviewed machine text.
+  pass rather than unreviewed machine text. (Superseded 24 Nov 2026: translated by machine at the owner's
+  request and marked on each page; see the dated exception in section 2.)
 - Crawl: robots.txt allows crawling and names the sitemap. All 172 sitemap URLs return 200 (one, /pa/, timed out once and
   returned 200 on retry), none redirects, none is noindex, every canonical matches.
 - Raw HTML: main text is in the static HTML (English home about 750 words, /mr/pm-surya-ghar-subsidy/ about 680).
