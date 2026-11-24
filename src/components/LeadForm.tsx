@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { CONCIERGE_URL, CONTACT_EMAIL } from "@/lib/site";
+import { sendToInbox } from "@/lib/inbox";
 import { Rich } from "@/lib/rich";
 import type { Ui } from "@/lib/content";
 
@@ -9,7 +10,8 @@ type State = "idle" | "sending" | "done" | "error";
 
 const field = "mt-1 w-full rounded-lg border border-zinc-700 bg-zinc-900/70 px-3 py-2.5 text-zinc-100 focus:border-cyan focus:outline-none";
 
-/** Quote-review request. Stored by the shared concierge worker; if it is unreachable the visitor is given an email fallback. */
+/** Quote-review request. Saved in the owner's form inbox (lib/inbox.ts) and, as before, by the shared concierge worker;
+ *  it counts as sent when either one stored it, and only if both fail is the visitor given an email fallback. */
 export default function LeadForm({ t, lang, context = "quote-review" }: { t: Ui["form"]; lang: string; context?: string }) {
   const [state, setState] = useState<State>("idle");
 
@@ -18,6 +20,15 @@ export default function LeadForm({ t, lang, context = "quote-review" }: { t: Ui[
     const f = new FormData(e.currentTarget);
     if (f.get("company")) return; // honeypot
     setState("sending");
+    const str = (k: string) => String(f.get(k) ?? "").trim();
+    const saved = sendToInbox({
+      form: "second-opinion",
+      name: str("name"),
+      email: str("email"),
+      phone: str("phone"),
+      message: str("message"),
+      extra: { state: str("state"), context, lang },
+    });
     let ok = false;
     try {
       if (CONCIERGE_URL) {
@@ -40,6 +51,7 @@ export default function LeadForm({ t, lang, context = "quote-review" }: { t: Ui[
     } catch {
       ok = false;
     }
+    if (await saved) ok = true;
     if (ok) {
       window.gaEvent?.("generate_lead", { form_name: "solar-lead", cta_text: context, page_lang: lang });
       setState("done");
