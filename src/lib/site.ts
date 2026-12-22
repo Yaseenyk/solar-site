@@ -24,6 +24,16 @@ export const CLARITY_ID = "z8kbf63t9o";
  */
 export const INDEXED_LANGS: readonly string[] = ["en", "hi", "mr", "gu", "bn", "ta", "te", "kn", "ml", "pa", "or", "as", "ur"]; // hi/mr/gu promoted 10 Nov 2026 at the owner's request; the other nine on 13 Nov 2026 after the owner confirmed with native readers that the translations are good
 
+/**
+ * Core-update recovery (owner, 23 Dec 2026). Google indexed 8 of 172 sitemap pages after the November 2026 core update; 156 of the 172
+ * were translations of the same 13 pages. Until the site recovers, Google is asked to index English plus only the translated pages
+ * that earned impressions (Search Console, 28 days to 28 Nov 2026). Every other translated page stays live, keeps its language
+ * switcher link and stays open to Bing, but carries <meta name="googlebot" content="noindex"> and is left out of the sitemap and
+ * hreflang. To bring a page back, add "lang:pageKey" here; to bring every language back, set GOOGLE_CORE_ONLY to false.
+ */
+export const GOOGLE_CORE_ONLY = true;
+export const GOOGLE_KEPT_TRANSLATIONS: readonly string[] = ["mr:subsidy", "gu:vendor", "hi:subsidy", "kn:scheme", "ml:scheme", "ta:home", "gu:subsidy"];
+
 export const CONTACT_EMAIL = "contact@streamerosai.com";
 
 /** Shared Cloudflare worker that stores leads; it allow-lists the origin. */

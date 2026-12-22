@@ -1,5 +1,6 @@
 import type { MetadataRoute } from "next";
 import { INDEXED_LANGS, SITE_URL } from "@/lib/site";
+import { isGoogleIndexed } from "@/lib/meta";
 import { availableLangs } from "@/lib/content";
 import { PAGES, hreflang, pagePath } from "@/lib/i18n";
 import { routeDate } from "@/lib/lastmod";
@@ -15,9 +16,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const langs = availableLangs().filter((l) => INDEXED_LANGS.includes(l)); // only languages cleared for indexing
   const trust: MetadataRoute.Sitemap = TRUST.map((slug) => ({ url: `${SITE_URL}/${slug}/`, lastModified: "2026-11-16", changeFrequency: "yearly" as const, priority: 0.2 }));
   return [...trust, ...PAGES.flatMap((p) =>
-    langs.map((lang) => {
+    langs.filter((lang) => isGoogleIndexed(lang, p.key)).map((lang) => {
       const languages: Record<string, string> = {};
-      for (const l of langs) languages[hreflang(l)] = `${SITE_URL}${pagePath(l, p.slug)}`;
+      for (const l of langs.filter((x) => isGoogleIndexed(x, p.key))) languages[hreflang(l)] = `${SITE_URL}${pagePath(l, p.slug)}`;
       languages["x-default"] = `${SITE_URL}${pagePath("en", p.slug)}`;
       return {
         url: `${SITE_URL}${pagePath(lang, p.slug)}`,
