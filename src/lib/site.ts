@@ -12,10 +12,10 @@ export const SITE_DESCRIPTION =
 /** Search-engine verification codes. Empty strings are omitted from the page. */
 export const VERIFICATION = { google: "OG5PRiRPw3I5jB5p-G7nDzf_mlxdiZzrpLaFYCZ0p1M", bing: "" };
 
-/** GA4 measurement ID and Clarity project ID. Create a new GA4 web stream for
- *  indiansolar.streamerosai.com, paste the G- ID here; empty means the tag is not emitted. */
-export const GA_ID = "G-9F1T1EQZBH";
-export const CLARITY_ID = "z8kbf63t9o";
+/** GA4 measurement ID and Clarity project ID. Both were made new on 25 Dec 2026 for
+ *  indiansolar.streamerosai.com (the old stream G-9F1T1EQZBH was deleted that day); empty means the tag is not emitted. */
+export const GA_ID = "G-2FF39LDMQT";
+export const CLARITY_ID = "zyi6aru22e";
 
 /**
  * Languages Google is asked to index. The others stay live for visitors (language switcher) but carry
