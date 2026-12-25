@@ -5,7 +5,7 @@
  * came from; it is a random id that dies with the tab, not a cookie.
  */
 const INBOX = "https://pulse.yaseenyk.workers.dev/lead";
-const SITE = "solar.streamerosai.com";
+const SITE = "indiansolar.streamerosai.com";
 
 export interface InboxForm {
   form: string;

@@ -3,7 +3,7 @@ import { readdirSync, readFileSync, statSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 
 const OUT = "out";
-const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://solar.streamerosai.com";
+const SITE = process.env.NEXT_PUBLIC_SITE_URL || "https://indiansolar.streamerosai.com";
 const parts = [];
 // English pages only (two-letter folders are the translations): llms-full is the answer-engine copy.
 function walk(dir, route) {

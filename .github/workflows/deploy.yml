@@ -41,7 +41,7 @@ jobs:
       - name: Build (static export)
         run: npm run build
         env:
-          NEXT_PUBLIC_SITE_URL: https://solar.streamerosai.com
+          NEXT_PUBLIC_SITE_URL: https://indiansolar.streamerosai.com
           # Lead form storage lives on the shared
           # Cloudflare worker; it allow-lists this origin.
           NEXT_PUBLIC_CONCIERGE_URL: https://yaseen-concierge.yaseenyk.workers.dev
@@ -88,7 +88,7 @@ jobs:
     needs: deploy
     runs-on: ubuntu-latest
     env:
-      SITE: https://solar.streamerosai.com
+      SITE: https://indiansolar.streamerosai.com
       KEY: 9ee4c39c950c08e91b4dfb74d36a9f36
     steps:
       - name: Checkout (with parent commit for the diff)
@@ -102,4 +102,4 @@ jobs:
           mapfile -t urls < <(curl -s "$SITE/sitemap.xml" | grep -oP '(?<=<loc>)[^<]+')
           printf 'submitting %s urls\n' "${#urls[@]}"
           json=$(printf '"%s",' "${urls[@]}"); json="[${json%,}]"
-          curl -sS -X POST "https://api.indexnow.org/indexnow"             -H "Content-Type: application/json; charset=utf-8"             -d "{\"host\":\"solar.streamerosai.com\",\"key\":\"$KEY\",\"keyLocation\":\"$SITE/$KEY.txt\",\"urlList\":$json}"             -w "\nHTTP %{http_code}\n" || true
+          curl -sS -X POST "https://api.indexnow.org/indexnow"             -H "Content-Type: application/json; charset=utf-8"             -d "{\"host\":\"indiansolar.streamerosai.com\",\"key\":\"$KEY\",\"keyLocation\":\"$SITE/$KEY.txt\",\"urlList\":$json}"             -w "\nHTTP %{http_code}\n" || true

@@ -44,7 +44,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         {/* Translate guard: Chrome's Google Translate swaps text nodes for <font> elements, and React then throws
             removeChild/insertBefore errors. Runs first, before hydration. */}
         <script dangerouslySetInnerHTML={{ __html: TRANSLATE_GUARD }} />
-        <script defer src="https://pulse.yaseenyk.workers.dev/p.js" data-site="solar.streamerosai.com" />
+        <script defer src="https://pulse.yaseenyk.workers.dev/p.js" data-site="indiansolar.streamerosai.com" />
         {GA_ID && <script dangerouslySetInnerHTML={{ __html: analyticsScript(GA_ID, CLARITY_ID ? clarityLoader(CLARITY_ID) : "") }} />}
         {/* The AdSense loader is not here: components/AdScript.tsx renders it per page, only for AdSense-supported languages. */}
       </head>

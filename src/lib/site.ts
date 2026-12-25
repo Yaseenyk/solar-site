@@ -1,5 +1,5 @@
 /** Production base URL: canonical links, OpenGraph, JSON-LD, sitemap. */
-export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://solar.streamerosai.com";
+export const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL ?? "https://indiansolar.streamerosai.com";
 
 export const SITE_NAME = "Surya Ghar Guide";
 
@@ -13,7 +13,7 @@ export const SITE_DESCRIPTION =
 export const VERIFICATION = { google: "OG5PRiRPw3I5jB5p-G7nDzf_mlxdiZzrpLaFYCZ0p1M", bing: "" };
 
 /** GA4 measurement ID and Clarity project ID. Create a new GA4 web stream for
- *  solar.streamerosai.com, paste the G- ID here; empty means the tag is not emitted. */
+ *  indiansolar.streamerosai.com, paste the G- ID here; empty means the tag is not emitted. */
 export const GA_ID = "G-9F1T1EQZBH";
 export const CLARITY_ID = "z8kbf63t9o";
 
